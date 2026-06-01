@@ -1,0 +1,31 @@
+# observability/grafana/values.yaml
+adminUser: "admin"
+# В проде пароль скрывается, для песочницы оставляем дефолт
+adminPassword: "prom-operator"
+
+# Автоматически подключаем источники данных при старте Grafana
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+    # 1. Подключаем VictoriaMetrics (она полностью совместима с Prometheus API)
+    - name: VictoriaMetrics
+      type: prometheus
+      url: http://victoriametrics-single-server:8428
+      access: proxy
+      isDefault: true
+    
+    # 2. Подключаем Grafana Loki для отображения логов
+    - name: Loki
+      type: loki
+      url: http://loki:3100
+      access: proxy
+
+# Выделяем ресурсы под саму Grafana
+resources:
+  limits:
+    cpu: "500m"
+    memory: 512Mi
+  requests:
+    cpu: "200m"
+    memory: 256Mi
