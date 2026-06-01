@@ -1,0 +1,22 @@
+# observability/victoriametrics/values.yaml
+single-server:
+  enabled: true
+  retentionPeriod: "14d" # Храним метрики 2 недели
+  
+  persistence:
+    enabled: true
+    size: 20Gi # Выделяем 20 Гигабайт под метрики
+    
+  resources:
+    limits:
+      cpu: "1"
+      memory: 1280Mi
+    requests:
+      cpu: "500m"
+      memory: 512Mi
+
+# Включаем автоматический сбор метрик с Kubernetes нод (как в Prometheus)
+vmagent:
+  enabled: true
+  spec:
+    scrapeInterval: "15s"

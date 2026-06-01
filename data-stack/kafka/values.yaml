@@ -1,0 +1,31 @@
+# data-stack/kafka/values.yaml
+listeners:
+  client:
+    protocol: PLAINTEXT
+    port: 9092
+  interbroker:
+    protocol: PLAINTEXT
+    port: 9093
+
+
+replicaCount: 1
+
+# Управление логами и временем их хранения в очередях
+configuration: |
+  log.retention.hours=72
+  log.retention.bytes=10737418240 # 10 Гб лимит на брокер
+  num.partitions=3
+  default.replication.factor=1
+
+# Персистентное хранилище для очередей сообщений
+persistence:
+  enabled: true
+  size: 30Gi
+
+resources:
+  limits:
+    cpu: "1"
+    memory: 2Gi
+  requests:
+    cpu: "500m"
+    memory: 1Gi

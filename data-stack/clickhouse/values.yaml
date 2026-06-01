@@ -1,0 +1,32 @@
+# data-stack/clickhouse/values.yaml
+architecture: standalone
+
+# Настройки пользователя и дефолтной базы данных
+auth:
+  username: "clickhouse_admin"
+  database: "fintech_analytics"
+  # Пароль в реальном CI/CD будет браться из Секретов, здесь пишем заглушку
+  existingSecret: "" 
+
+# Выделяем диск под базу данных, чтобы данные логов сохранялись
+persistence:
+  enabled: true
+  size: 50Gi
+  accessModes:
+    - ReadWriteOnce
+
+# Настройка лимитов, чтобы ClickHouse не «съел» всю память на ноде
+resources:
+  limits:
+    cpu: "2"
+    memory: 4Gi
+  requests:
+    cpu: "1"
+    memory: 2Gi
+
+# Открываем порты: 8123 для HTTP (Grafana), 9000 для нативного клиента
+service:
+  type: ClusterIP
+  ports:
+    http: 8123
+    tcp: 9000
