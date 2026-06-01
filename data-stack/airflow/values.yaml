@@ -1,0 +1,33 @@
+# data-stack/airflow/values.yaml
+
+# Используем встроенную СУБД PostgreSQL для метаданных Airflow в песочнице
+postgresql:
+  enabled: true
+
+# Настройки самого веб-интерфейса Airflow
+webserver:
+  replicas: 1
+  resources:
+    limits:
+      cpu: "1"
+      memory: 1Gi
+    requests:
+      cpu: "500m"
+      memory: 512Mi
+
+# Настройки планировщика задач (Scheduler) — сердца Airflow
+scheduler:
+  replicas: 1
+  resources:
+    limits:
+      cpu: "1"
+      memory: 1Gi
+    requests:
+      cpu: "500m"
+      memory: 512Mi
+
+# Включаем автоматическое сканирование папки с DAG-ами (скриптами автоматизации)
+dags:
+  persistence:
+    enabled: true
+    size: 5Gi
