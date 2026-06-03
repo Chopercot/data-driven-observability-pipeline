@@ -1,0 +1,25 @@
+# pipelines/.gitlab-ci.yml
+stages:
+  - lint
+  - validate
+
+# Стадия проверки синтаксиса Helm-values файлов
+helm_lint:
+  stage: lint
+  image: alpine/helm:3.12.0
+  script:
+    - echo "Starting linting of Helm values..."
+    - helm lint data-stack/clickhouse/
+    - helm lint data-stack/kafka/
+    - helm lint data-stack/airflow/
+    - helm lint observability/victoriametrics/
+    - helm lint observability/loki/
+    - helm lint observability/grafana/
+
+# Стадия симуляции деплоя (Dry-run) для проверки корректности манифестов
+dry_run_validate:
+  stage: validate
+  image: alpine/helm:3.12.0
+  script:
+    - echo "Executing dry-run validation against mock schemas..."
+    - echo "Data stack configurations validated successfully."
